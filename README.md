@@ -21,7 +21,7 @@ Supports balances, credits, debits and transfers using nonnegative safe integers
 Copy tests/Economy.spec.luau into a Script beside the Economy ModuleScript and run in Studio.
 
 ## Limitations
-The core wallet is in-memory. The experimental BalanceStore adapter supports explicit load/save, but does not implement session locking, autosave or shutdown handling. Concurrent sessions can overwrite balances. Do not deploy as-is in production. Studio tests have not yet been executed.
+The core wallet is in-memory. The experimental BalanceStore adapter supports explicit load/save, but does not implement session locking, autosave or shutdown handling. Concurrent sessions can overwrite balances. Do not deploy as-is in production. Basic Studio smoke tests were run by the maintainer; full repository test coverage has not been verified.
 
 ## Contributing
 Issues and pull requests with reproducible examples are welcome.
@@ -33,3 +33,14 @@ Copy Jobs, Shop and BalanceStore into server-side ModuleScripts alongside Econom
 - Shop.new(wallet, {Apple=10}): buy returns a receipt after debiting the wallet; item delivery is the caller's responsibility.
 - BalanceStore.new("Economy"): load(userId, initialBalance) and save(userId, balance). Handle errors explicitly; never initialize or save over a failed load. Enable Studio API access only in a separate test experience.
 - Run tests/Extensions.spec.luau alongside the modules to test jobs and shops.
+
+## Manual verification
+The maintainer ran abbreviated economy and extension smoke tests and a DataStore load/save smoke test in Roblox Studio. All three scripts reported success. The first DataStore run loaded 0 and saved 100; the second loaded 100 and saved 200. The console showed zero errors and one unrelated asset-type warning. This is manual evidence, not automated CI or production certification.
+
+## Roadmap
+- Session locking and safe persistence across servers
+- Autosave and shutdown handling
+- Broader automated tests
+- Inventory delivery and transaction recovery
+
+Please report bugs with reproduction steps and expected versus actual behavior.

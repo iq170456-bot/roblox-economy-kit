@@ -21,7 +21,15 @@ Supports balances, credits, debits and transfers using nonnegative safe integers
 Copy tests/Economy.spec.luau into a Script beside the Economy ModuleScript and run in Studio.
 
 ## Limitations
-In-memory prototype only. Data is lost on shutdown. Persistence, jobs and shops are planned. Studio tests have not yet been executed.
+The core wallet is in-memory. The experimental BalanceStore adapter supports explicit load/save, but does not implement session locking, autosave or shutdown handling. Concurrent sessions can overwrite balances. Do not deploy as-is in production. Studio tests have not yet been executed.
 
 ## Contributing
 Issues and pull requests with reproducible examples are welcome.
+
+## v0.2 development snapshot
+Copy Jobs, Shop and BalanceStore into server-side ModuleScripts alongside Economy.
+
+- Jobs.new(wallet, {Driver=20}, 60): reward verified work using a server-defined rate and cooldown.
+- Shop.new(wallet, {Apple=10}): buy returns a receipt after debiting the wallet; item delivery is the caller's responsibility.
+- BalanceStore.new("Economy"): load(userId, initialBalance) and save(userId, balance). Handle errors explicitly; never initialize or save over a failed load. Enable Studio API access only in a separate test experience.
+- Run tests/Extensions.spec.luau alongside the modules to test jobs and shops.
